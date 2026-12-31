@@ -45,3 +45,17 @@ python -m benchmarks.univariate --data reference_csv_dir
 The descriptive paired ECG intervals enumerate all 7^7 ordered bootstrap samples of the seven dataset differences. Each difference uses the mean over the 30 splits. Related recordings and datasets limit the interpretation. The intervals do not adjust for earlier use of benchmark feedback.
 
 The supplementary tables are frozen measurements. The release does not include third-party baseline training environments, the language-model search infrastructure, or every development revision.
+
+## Reading the transfer and EEG results
+
+The [transfer table](../results/All-transfer.csv) contains 40 methods. Compare four-task means using the 30 rows with an observation for every task. The other ten rows are missing BasicMotions. Each task has equal weight. HL averages 89.30% and ROCKET averages 85.37%.
+
+The [BCI Competition IV 2b file](../results/R25-bci.csv) preserves the historical run names. The paper uses the following mapping.
+
+| CSV model | Method | Participant mean | Correct trials |
+|---|---|---:|---:|
+| R23 | Frozen HL classifier | 85.56% | 2,437 of 2,840 |
+| HL | Prespecified spectral rule | 79.49% | 2,265 of 2,840 |
+| R20 | Earlier shared program | 85.71% | 2,441 of 2,840 |
+
+The accuracy column averages the nine participant accuracies with equal weight. The count column pools trials across participants. These summaries weight participants differently.
