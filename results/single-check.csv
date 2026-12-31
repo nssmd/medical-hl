@@ -1,0 +1,6 @@
+archive,best_by_training_cv,n,correct_single,R23,single
+Heartbeat,phase,205,152,78.53658536585367,74.14634146341463
+FingerMovements,binary_opus,100,64,63.0,64.0
+SelfRegulationSCP1,binary_opus2,293,253,94.19795221843003,86.3481228668942
+SelfRegulationSCP2,multiscale,180,91,51.11111111111111,50.55555555555556
+MotorImagery,multi_astra,100,50,48.0,50.0

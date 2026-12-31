@@ -1,0 +1,19 @@
+Dataset,Group,Code,Train,Test,Channels,Steps,Classes
+ECG200,ECG,ECG200,100,100,1,96,2
+ECG5000,ECG,ECG5K,500,4500,1,140,5
+ECGFiveDays,ECG,Five,23,861,1,136,2
+TwoLeadECG,ECG,Two,23,1139,1,82,2
+CinCECGTorso,ECG,CinC,40,1380,1,1639,4
+NonInvasiveFetalECGThorax1,ECG,Fetal 1,1800,1965,1,750,42
+NonInvasiveFetalECGThorax2,ECG,Fetal 2,1800,1965,1,750,42
+PigAirwayPressure,Animal pressure,Airway,104,208,1,2000,52
+PigArtPressure,Animal pressure,Art.,104,208,1,2000,52
+PigCVP,Animal pressure,CVP,104,208,1,2000,52
+Heartbeat,Multivariate physiology,Heart,204,205,61,405,2
+FingerMovements,Multivariate physiology,Finger,316,100,28,50,2
+SelfRegulationSCP1,Multivariate physiology,SCP1,268,293,6,896,2
+SelfRegulationSCP2,Multivariate physiology,SCP2,200,180,7,1152,2
+AtrialFibrillation,Multivariate physiology,AF,15,15,2,640,3
+MotorImagery,Multivariate physiology,Motor,278,100,64,3000,2
+Epilepsy,Activity,Epil.,137,138,3,206,4
+StandWalkJump,Activity,SWJ,12,15,4,2500,3

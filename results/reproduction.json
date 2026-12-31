@@ -1,0 +1,31 @@
+{
+  "ecg": {
+    "fits": 210,
+    "test_assignments": 357300,
+    "mean_accuracy_percent": 96.47522778,
+    "mismatched_counts": 0
+  },
+  "original": {
+    "fits": 18,
+    "test_assignments": 13580,
+    "mean_accuracy_percent": 82.28218123,
+    "mismatched_counts": 0
+  },
+  "hardware": "NVIDIA RTX A6000",
+  "training_weight_max_abs_diff": 0.0,
+  "mortality_development": {
+    "n": 4000,
+    "ap": 0.5438217533305645,
+    "auroc": 0.8732098744738315
+  },
+  "pneumonia_documentation": {
+    "folds": 5,
+    "n": 1582,
+    "auroc": 0.767583,
+    "ap": 0.344371,
+    "excluding_existing_codes": {
+      "auroc": 0.70107,
+      "ap": 0.071731
+    }
+  }
+}

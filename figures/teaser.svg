@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<rect width="1920" height="1080" fill="#ffffff"/>
+<image href="heart.png" x="700" y="299" width="1146" height="764" preserveAspectRatio="xMidYMid meet"/>
+<g font-family="Liberation Serif, Times New Roman, serif" fill="#08284b">
+<text x="96" y="168" font-size="98" letter-spacing="-1">Does Time Series Classification</text>
+<text x="96" y="268" font-size="98" font-style="italic" letter-spacing="-1">Need <tspan fill="#dc4428">Neural Networks?</tspan></text>
+</g>
+<line x1="98" y1="322" x2="178" y2="322" stroke="#dc4428" stroke-width="3"/>
+<g font-family="Lato, Helvetica, Arial, sans-serif" fill="#127a7a" font-size="31" letter-spacing="0.6">
+<text x="96" y="382">Heuristic Learning Algorithms for</text>
+<text x="96" y="424">Medical Time Series Classification</text>
+</g>
+<g font-family="Liberation Serif, Times New Roman, serif" fill="#08284b" font-size="45">
+<text x="96" y="540">Language models <tspan font-style="italic" fill="#127a7a">write</tspan></text>
+<text x="96" y="590">the code <tspan font-style="italic">offline.</tspan></text>
+<text x="96" y="676">The classifier <tspan font-style="italic" fill="#dc4428">runs</tspan></text>
+<text x="96" y="726">without a neural network.</text>
+</g>
+<line x1="98" y1="805" x2="596" y2="805" stroke="#08284b" stroke-width="1" opacity="0.45"/>
+<g font-family="Lato, sans-serif" fill="#08284b">
+  <text x="97" y="851" font-size="21" font-weight="700" letter-spacing="2.6">MEAN ACCURACY</text>
+  <text x="95" y="936" font-family="Liberation Serif, serif" font-size="72" letter-spacing="-1">82.28<tspan font-size="46">%</tspan></text>
+  <text x="357" y="936" font-family="Liberation Serif, serif" font-size="72" letter-spacing="-1" fill="#ca4025">96.475<tspan font-size="46">%</tspan></text>
+  <text x="98" y="979" font-size="23">18 public datasets</text>
+  <text x="98" y="1011" font-size="21" fill="#43617a">Original splits</text>
+  <text x="360" y="979" font-size="23">7-dataset ECG subset</text>
+  <text x="360" y="1011" font-size="21" fill="#43617a">30 splits per dataset</text>
+</g>
+<g font-family="Lato, sans-serif" fill="#08284b">
+  <line x1="1424" y1="98" x2="1824" y2="98" stroke="#08284b" stroke-width="2"/>
+  <g font-size="29" font-weight="700">
+    <text x="1424" y="153">Zimo Wen<tspan dy="-11" dx="3" fill="#127a7a" font-size="17">1,2</tspan></text>
+    <text x="1624" y="153">Yifei Shen<tspan dy="-11" dx="3" fill="#127a7a" font-size="17">1,2</tspan></text>
+  </g>
+  <g font-size="21.5" fill="#314e6b">
+    <text x="1423" y="204"><tspan dy="-6" font-size="15" fill="#127a7a" font-weight="700">1</tspan><tspan dy="6" dx="6">Zhongguancun Academy</tspan></text>
+    <text x="1423" y="239"><tspan dy="-6" font-size="15" fill="#127a7a" font-weight="700">2</tspan><tspan dy="6" dx="6">Zhongguancun Institute of</tspan></text>
+    <text x="1438" y="267">Artificial Intelligence</text>
+    <text x="1438" y="310" font-style="italic">Beijing, China</text>
+  </g>
+</g>
+</svg>

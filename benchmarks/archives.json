@@ -1,0 +1,24 @@
+{
+  "univariate": {
+    "ECG200": "755937ea37849346ea20033666b19d17345bb039971e8fa33458b16b62c09380",
+    "ECG5000": "41f6de20ac895e9ce31753860995518951f1ed42a405d0e51c909d27e3b3c5a4",
+    "ECGFiveDays": "11457a2d590711598eac1a0ab5c58d43c5e3c5c2c86521809d69f7c0b6b3edd1",
+    "TwoLeadECG": "f747b239fdc4f2657546ad2789290029c219b06fe0b58059a83c004a16f3d9a8",
+    "CinCECGTorso": "12d79e4375e141e93386df8a354367837b5a47cc007ec68c10465fcc1d3d7b64",
+    "NonInvasiveFetalECGThorax1": "db84a4b338ddd094777b5c2b8c164a460fa5800adfa7ddf708692a41b88f9810",
+    "NonInvasiveFetalECGThorax2": "b3c3d5f2485d8b2e94332d19c2440c76c5a7b37d1f5c7c75405d763a67b87ff9",
+    "PigAirwayPressure": "a9a1d7d0e6884f35cda6d525fbee1453ff703b6a7d70dcb3a8c39f6efc44ddf3",
+    "PigArtPressure": "da3831342f6206c3071d1965f5e4af673a46d1c78f71839e35eaaba581ff95b3",
+    "PigCVP": "6606778188afc3126154a68d5c0a5fb28b3df1b1c1fd9ff6a835c31f3c45e336"
+  },
+  "multivariate": {
+    "Heartbeat": "7b325f03fb817030809afcb1d742f1d0159c580e121e2380b7b736bdd67b8830",
+    "FingerMovements": "1d6c4d39b8eb9aede468be45054bf8c59c8e276ee90ed3a7e48bb16b41c66b97",
+    "SelfRegulationSCP1": "5581185eeb098153e3f7524048eec7371c11b52c0ad0f52f7612eeea4267ef83",
+    "SelfRegulationSCP2": "16f94e935e4dd5d57a35c1035ab32d4d9074c81b3e78a51ab9680179d33478b9",
+    "Epilepsy": "8e5ce818a4989e520aa620f3009621692f06c8e8e73d72ee98cc0dbdee7c10c9",
+    "StandWalkJump": "76dfd89c1c32d3fa387e8610a86979295f54ef686c2b4bb255b5dbb5edfc9614",
+    "AtrialFibrillation": "218abad67d58190a6daa1a27f4bd58ace6e18f80fb59fb2c7385f0d2d4b411a2",
+    "MotorImagery": "13061e6c1de3f04c4239e65dcabe9422e99f3e4acac5150c68226bcb3c9b3fc2"
+  }
+}

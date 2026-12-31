@@ -1,0 +1,120 @@
+{
+  "ECG200": {
+    "original_test_count": 100,
+    "splits": 30,
+    "identical_train_test_assignments": 0,
+    "unique_records": 200,
+    "test_assignments": 3000,
+    "unique_original_test_reused": 100,
+    "mean_original_test_retained_pct": 50.069
+  },
+  "ECG5000": {
+    "original_test_count": 4500,
+    "splits": 30,
+    "identical_train_test_assignments": 0,
+    "unique_records": 5000,
+    "test_assignments": 135000,
+    "unique_original_test_reused": 4500,
+    "mean_original_test_retained_pct": 89.979
+  },
+  "ECGFiveDays": {
+    "original_test_count": 861,
+    "splits": 30,
+    "identical_train_test_assignments": 0,
+    "unique_records": 884,
+    "test_assignments": 25830,
+    "unique_original_test_reused": 861,
+    "mean_original_test_retained_pct": 97.385
+  },
+  "TwoLeadECG": {
+    "original_test_count": 1139,
+    "splits": 30,
+    "identical_train_test_assignments": 0,
+    "unique_records": 1162,
+    "test_assignments": 34170,
+    "unique_original_test_reused": 1139,
+    "mean_original_test_retained_pct": 98.026
+  },
+  "CinCECGTorso": {
+    "original_test_count": 1380,
+    "splits": 30,
+    "identical_train_test_assignments": 0,
+    "unique_records": 1420,
+    "test_assignments": 41400,
+    "unique_original_test_reused": 1380,
+    "mean_original_test_retained_pct": 97.191
+  },
+  "NonInvasiveFetalECGThorax1": {
+    "original_test_count": 1965,
+    "splits": 30,
+    "identical_train_test_assignments": 0,
+    "unique_records": 3765,
+    "test_assignments": 58950,
+    "unique_original_test_reused": 1965,
+    "mean_original_test_retained_pct": 52.672
+  },
+  "NonInvasiveFetalECGThorax2": {
+    "original_test_count": 1965,
+    "splits": 30,
+    "identical_train_test_assignments": 0,
+    "unique_records": 3765,
+    "test_assignments": 58950,
+    "unique_original_test_reused": 1965,
+    "mean_original_test_retained_pct": 52.672
+  },
+  "PigAirwayPressure": {
+    "original_test_count": 208,
+    "splits": 1,
+    "identical_train_test_assignments": 0
+  },
+  "PigArtPressure": {
+    "original_test_count": 208,
+    "splits": 1,
+    "identical_train_test_assignments": 0
+  },
+  "PigCVP": {
+    "original_test_count": 208,
+    "splits": 1,
+    "identical_train_test_assignments": 0
+  },
+  "Heartbeat": {
+    "original_test_count": 205,
+    "splits": 1,
+    "identical_train_test_assignments": 0
+  },
+  "FingerMovements": {
+    "original_test_count": 100,
+    "splits": 1,
+    "identical_train_test_assignments": 0
+  },
+  "SelfRegulationSCP1": {
+    "original_test_count": 293,
+    "splits": 1,
+    "identical_train_test_assignments": 0
+  },
+  "SelfRegulationSCP2": {
+    "original_test_count": 180,
+    "splits": 1,
+    "identical_train_test_assignments": 0
+  },
+  "AtrialFibrillation": {
+    "original_test_count": 15,
+    "splits": 1,
+    "identical_train_test_assignments": 0
+  },
+  "MotorImagery": {
+    "original_test_count": 100,
+    "splits": 1,
+    "identical_train_test_assignments": 0
+  },
+  "Epilepsy": {
+    "original_test_count": 138,
+    "splits": 1,
+    "identical_train_test_assignments": 0
+  },
+  "StandWalkJump": {
+    "original_test_count": 15,
+    "splits": 1,
+    "identical_train_test_assignments": 0
+  }
+}

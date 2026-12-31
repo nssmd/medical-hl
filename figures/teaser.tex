@@ -1,0 +1,40 @@
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{tikz}
+\definecolor{ink}{HTML}{08284B}
+\definecolor{verm}{HTML}{DC4428}
+\definecolor{teal}{HTML}{087676}
+\newcommand{\lab}[1]{{\sffamily\bfseries\fontsize{9}{10}\selectfont#1}}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt,inner sep=0pt,outer sep=0pt,
+  txt/.style={anchor=north west,align=left,text=ink,font=\fontsize{11}{13.5}\selectfont},
+  big/.style={anchor=north west,font=\sffamily\fontsize{26}{28}\selectfont}]
+\fill[white] (0,0) rectangle (516,139);
+% key visual: heart, ECG, code glyph (ECG at y=62.8pt)
+\node[anchor=south west] at (0,2.8) {\includegraphics[width=200pt]{heart.png}};
+\draw[teal,line width=0.8pt] (203,62.8) -- (210,62.8);
+% offline
+\node[anchor=north west,text=verm] at (214,132) {\lab{OFFLINE DESIGN}};
+\node[txt,align=left] at (214,120)
+  {Language models write and\\revise the algorithm.};
+\node[txt,align=left,font=\fontsize{9.5}{11.5}\selectfont,text=ink!80]
+  at (214,90) {The code fits on labeled signals.};
+% inference
+\node[anchor=west,text=teal] at (214,62.8) {\lab{INFERENCE}};
+\node[txt,align=left] at (214,52)
+  {The classifier combines signal\\features and kernel scores.};
+\node[txt,align=left,font=\itshape\fontsize{11}{13.5}\selectfont]
+  at (214,22) {No neural network is called.};
+% paired numbers
+\draw[ink!25,line width=0.4pt] (386,8) -- (386,131);
+\node[big,text=ink] at (394,132) {82.28\%};
+\node[txt,text width=122pt,font=\sffamily\fontsize{9}{11}\selectfont]
+  at (394,100) {mean accuracy on\\18 public datasets};
+\node[big,text=verm] at (394,73) {96.475\%};
+\node[txt,text width=122pt,font=\sffamily\fontsize{9}{11}\selectfont]
+  at (394,42) {mean accuracy on the\\7-dataset ECG subset};
+\node[anchor=south west,text=ink!70,font=\sffamily\fontsize{8.5}{10}\selectfont]
+  at (394,4) {30 splits per dataset};
+\end{tikzpicture}
+\end{document}

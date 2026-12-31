@@ -1,0 +1,46 @@
+{
+  "HC2": {
+    "hl_minus_baseline_pp": 0.10052,
+    "percentile95": [
+      -0.24417,
+      0.47946
+    ],
+    "wins": 2,
+    "losses": 5,
+    "ties": 0,
+    "excluding_split_zero_pp": 0.07903
+  },
+  "Hydra-MR": {
+    "hl_minus_baseline_pp": 0.10747,
+    "percentile95": [
+      -0.85348,
+      0.86083
+    ],
+    "wins": 6,
+    "losses": 1,
+    "ties": 0,
+    "excluding_split_zero_pp": 0.10357
+  },
+  "InceptionT": {
+    "hl_minus_baseline_pp": 2.44866,
+    "percentile95": [
+      -0.32094,
+      7.21239
+    ],
+    "wins": 6,
+    "losses": 1,
+    "ties": 0,
+    "excluding_split_zero_pp": 2.45366
+  },
+  "ResNet": {
+    "hl_minus_baseline_pp": 4.56998,
+    "percentile95": [
+      0.68104,
+      10.89276
+    ],
+    "wins": 5,
+    "losses": 2,
+    "ties": 0,
+    "excluding_split_zero_pp": 4.60336
+  }
+}
