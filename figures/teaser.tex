@@ -1,54 +1,80 @@
 \documentclass[border=0pt]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage[defaultsans]{lato}
+\usepackage[varqu]{zi4}
+\usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\definecolor{ink}{HTML}{08284B}
-\definecolor{sea}{HTML}{087676}
-\definecolor{redink}{HTML}{DC4428}
-\definecolor{mist}{HTML}{A0BED0}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{0C2643}
+\definecolor{band}{HTML}{1B3B59}
+\definecolor{bar}{HTML}{47647D}
+\definecolor{teal}{HTML}{007677}
+\definecolor{warm}{HTML}{D84924}
+\definecolor{nib}{HTML}{FFBA47}
+\definecolor{kw}{HTML}{E69F00}
+\definecolor{fn}{HTML}{56B4E9}
+\definecolor{tx}{HTML}{ECE6D8}
+\definecolor{mute}{HTML}{5E6672}
 \begin{document}
-\begin{tikzpicture}[x=1pt,y=1pt,inner sep=0pt,outer sep=0pt,
- font=\sffamily\bfseries\fontsize{11}{12}\selectfont,text=ink,
- line join=round,line cap=round,
- flow/.style={ink,line width=1.25pt,-{Stealth[length=6pt,width=5.5pt]}},
- head/.style={font=\sffamily\bfseries\fontsize{13.5}{15}\selectfont}]
-\useasboundingbox (0,0) rectangle (516,140);
-% offline design loop
-\node[head] at (104,129) {\textcolor{sea}{Offline} heuristic learning};
-\begin{scope}[a/.style={sea,line width=1.5pt,-{Stealth[length=7pt,width=6pt]}},
- l/.style={text=ink,inner sep=2pt}]
-\draw[a](24.8,71.4)arc[start angle=165,end angle=118,x radius=82,y radius=40];
-\draw[a](142.5,96.3)arc[start angle=62,end angle=18,x radius=82,y radius=40];
-\draw[a](183.2,50.6)arc[start angle=-15,end angle=-164,x radius=82,y radius=40];
-\node[l]at(22,61){LLM};
-\node[l]at(104,101){Write code};
-\node[l]at(186,61){Evaluate};
-\node[text=redink,fill=white,inner sep=4pt]at(104,21){Revise};
-\draw[ink,line width=3.4pt]
- (88,72)--(77,61)--(88,50) (109,74)--(99,48) (120,72)--(131,61)--(120,50);
+\begin{tikzpicture}[x=1pt,y=1pt,inner sep=0pt,outer sep=0pt,line join=round,line cap=round,
+ font=\fontsize{10}{11}\selectfont\bfseries,
+ hd/.style={font=\fontsize{11.5}{13}\selectfont\bfseries,text=ink},
+ flow/.style={-{Stealth[length=6.4pt,width=6.2pt]},line width=1.65pt}]
+\path[use as bounding box] (0,0) rectangle (516,136);
+\clip (0,0) rectangle (516,136);
+\node[hd,anchor=west] (offline) at (4,127) {\textcolor{teal}{\fontsize{9}{11}\selectfont OFFLINE}\quad Heuristic learning};
+\draw[bar!35,line width=.6pt] ([xshift=8pt]offline.east)--(302,127);
+\node[hd,anchor=west] (online) at (326,127) {\textcolor{teal}{\fontsize{9}{11}\selectfont INFERENCE}\quad No neural network};
+\draw[bar!35,line width=.6pt] ([xshift=8pt]online.east)--(514,127);
+% Language model and the write / evaluate / rewrite cycle.
+\begin{scope}[shift={(40,71)}]
+ \foreach \a in {0,9,...,171}
+  \draw[teal,line width=.53pt,rotate=\a] (0,0) ellipse (32 and 15);
+ \node[text=ink,font=\fontsize{11}{12}\selectfont\bfseries] {LLM};
 \end{scope}
-% heart with new ECG entering the program glyph
-\node[anchor=south west] at (260,19) {\includegraphics[width=154pt]{heart.png}};
-% handoff: freeze, then fit on labels, into the program
-\draw[flow] (211,61) ..controls (232,61) and (216,12).. (234,12)
- -- (388,12) ..controls (399,12) and (403,18).. (403,34) -- (403,49);
-\fill[white] (235,3) rectangle (314,21);
-\begin{scope}[xshift=-11pt]
-\draw[sea,line width=1.3pt] (252.3,14) -- (252.3,16.3)
- arc[start angle=180,end angle=0,radius=2.7] -- (257.7,14);
-\fill[sea,rounded corners=0.9pt] (250,6.8) rectangle (260,14.6);
-\fill[white] (255,10.7) circle (1.1pt);
-\node[anchor=west] at (264,12) {Freeze};
+\draw[flow,teal] (75,83)--(130,83);
+\node[text=teal] at (102,94) {Write code};
+\draw[flow,warm,line width=2pt] (175,32) -- (175,26) arc (0:-90:14)
+ -- (54,12) arc (-90:-180:14) -- (40,35);
+\node[fill=white,inner xsep=5pt,text=warm] at (107.5,12) {Evaluate \& revise};
+% Classifier interface. Bars abbreviate function bodies.
+\fill[ink,rounded corners=5pt] (134,32) rectangle (302,111);
+\fill[band,rounded corners=5pt] (134,98) rectangle (302,111);
+\fill[band] (134,98) rectangle (302,103);
+\foreach \ix in {144,151,158}\fill[white!45!band] (\ix,104.5) circle (1.65);
+\begin{scope}[line width=2pt,bar]
+\draw (153,75)--(176,75) (182,75)--(217,75) (153,69)--(192,69);
+\draw (153,48)--(168,48) (174,48)--(220,48) (153,42)--(196,42);
 \end{scope}
-\draw[flow] (290,12)--(299,12);
-\node[fill=white,inner xsep=4pt,inner ysep=3pt] at (348,12) {\fontsize{10.4}{11}\selectfont Fit on labeled data};
-% inference output
-\node[head] at (388,129) {\textcolor{sea}{Inference}\enspace\textcolor{mist}{/}\enspace No neural network};
-\draw[flow] (417,65.2)--(449,65.2);
-\draw[mist,line width=1.3pt] (463,88)circle(5pt) (463,42.4)circle(5pt);
-\fill[redink] (463,65.2)circle(7.5pt);
-\fill[white] (463,65.2)circle(2.8pt);
-\node[anchor=west] at (477,65.2){Class};
+\begin{scope}[font=\ttfamily\fontsize{9.6}{12}\selectfont,text=tx]
+\node[anchor=base west] at (144,82) {\textcolor{nib}{def} \textcolor{fn}{fit}(x, y):};
+\node[anchor=base west] at (144,55) {\textcolor{nib}{def} \textcolor{fn}{predict}(q, state):};
+\end{scope}
+% pen
+\begin{scope}[shift={(255,59)},rotate=-37,scale=.82]
+ \fill[black,opacity=.25] (3,6) -- (13,48) -- (-5,50) -- cycle;
+ \fill[nib,draw=nib!60!black,line width=.6pt] (0,0) .. controls (3,9) and (9,18) .. (10,30) -- (10,44) -- (-10,44) -- (-10,30) .. controls (-9,18) and (-3,9) .. (0,0);
+ \fill[white,opacity=.35] (-2,8) .. controls (-6,16) and (-8,24) .. (-8,34) -- (-4,34) .. controls (-4,24) and (-2,16) .. (-2,8);
+ \draw[nib!35!black,line width=.7pt] (0,.5)--(0,24);
+ \fill[nib!35!black] (0,27) circle (2.4);
+ \fill[warm!60!black] (-11,44) rectangle (11,52);
+ \fill[warm,rounded corners=6pt] (-12,52) rectangle (12,82);
+ \fill[white,opacity=.25] (-8,54) rectangle (-5,80);
+\end{scope}
+\draw[nib,line width=1pt,line cap=round] (249,58)--(254,58.5);
+% The fitted program alone crosses to the ECG.
+\node[anchor=south west] at (325,34) {\includegraphics[width=121pt]{heart.png}};
+\draw[flow,ink,line width=1.35pt] (260,32) -- (260,24) arc (180:270:12) -- (284,12);
+\draw[flow,ink,line width=1.35pt] (410,12)
+ -- (425,12) arc (-90:0:12) -- (437,56);
+\node[fill=white,inner xsep=4pt,text=ink] at (316,12) {Freeze code};
+\draw[flow,ink,line width=1.35pt] (346,12)--(360,12);
+\node[fill=white,inner xsep=4pt,text=ink] at (385,12) {Fit offline};
+% A prediction carries no indication of correctness.
+\draw[flow,ink,line width=1.4pt] (448,70.4)--(468,70.4);
+\fill[teal,rounded corners=2pt] (472,70.4)--(480,80.4)--(513,80.4)--(513,60.4)--(480,60.4)--cycle;
+\fill[white] (479,70.4) circle (1.45);
+\node[text=white] at (496,70.4) {Class};
 \end{tikzpicture}
 \end{document}

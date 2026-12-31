@@ -26,6 +26,9 @@ def build(output):
             log = (base / (name + ".log")).read_text(errors="ignore")
             if any(k in log for k in ["Overfull", "LaTeX Font Warning", "Missing character"]):
                 raise ValueError([s for s in log.splitlines() if "Warning" in s or "Overfull" in s or "Missing character" in s])
+            visible = run("pdftotext", "-raw", name + ".pdf", "-")
+            if "%" in visible or any(ch.isdigit() for ch in visible):
+                raise ValueError("Remove numeric results from the opening artwork")
             dims = ["-scale-to-x", "3840", "-scale-to-y", "2160"] if name == "poster" else ["-scale-to", "3840"]
             run("pdftoppm", *dims, "-singlefile", "-png",
                 name + ".pdf", name)

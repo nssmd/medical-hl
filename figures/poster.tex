@@ -1,32 +1,19 @@
 \documentclass[tikz,border=0pt]{standalone}
 \usepackage[T1]{fontenc}
-\usepackage{newtxtext}
-\usepackage[defaultsans]{lato}
+\usepackage[default]{lato}
 \usepackage{microtype}
-\definecolor{navy}{HTML}{08284B}
-\definecolor{verm}{HTML}{DC4428}
-\definecolor{teal}{HTML}{087676}
-\newcommand\la{\sffamily}
-\newcommand\fs[1]{\fontsize{#1}{#1}\selectfont}
+\definecolor{ink}{HTML}{0C2643}
+\definecolor{tl}{HTML}{007677}
+\definecolor{vm}{HTML}{D84924}
 \begin{document}
 \begin{tikzpicture}[x=1pt,y=1pt,inner sep=0pt,outer sep=0pt]
-\useasboundingbox[fill=white] (0,0) rectangle (960,540);
-% grid: margins 51 / 909
-\draw[navy,line width=0.6pt] (51,514)--(909,514);
-\node[anchor=base west,text=teal] at (51,494)
- {\la\bfseries\fs{11}\textls[180]{HEURISTIC LEARNING FOR MEDICAL TIME SERIES}};
-\fill[verm] (51,468) rectangle (99,471);
-\node[anchor=base west,text=navy] at (51,424)
- {\fs{50}Does Time Series Classification};
-\node[anchor=base east,text=navy] at (909,368)
- {\fs{50}\itshape Need \textcolor{verm}{Neural Networks?}};
-\draw[teal,line width=0.6pt] (51,356)--(260,356);
-\node[anchor=base west,text=navy] at (51,326)
- {\la\fs{14}Zimo Wen\hspace{9pt}\textcolor{verm}{\textbullet}\hspace{9pt}Yifei Shen};
-\draw[navy,line width=0.4pt] (51,306)--(909,306);
-\node at (480,180) {\includegraphics[width=858pt]{teaser.pdf}};
-\draw[navy,line width=0.4pt] (51,52)--(909,52);
-\fill[teal] (51,40) rectangle (63,43);
-\fill[verm] (897,40) rectangle (909,43);
+\fill[white](0,0)rectangle(960,540);
+\path[use as bounding box](0,0)rectangle(960,540);
+\fill[vm](48,492)rectangle(54.5,498.5);
+\node[anchor=base west,text=tl,font=\fontsize{9}{9}\selectfont\bfseries]at(64,492){\textls[220]{HEURISTIC LEARNING FOR MEDICAL TIME SERIES}};
+\node[anchor=base west,text=ink,font=\fontsize{44}{44}\selectfont\bfseries]at(46,446){Does time series classification need};
+\node[anchor=base west,text=tl,font=\fontsize{44}{44}\selectfont\bfseries]at(46,393){neural networks\textcolor{vm}{?}};
+\node at(480,230){\includegraphics[width=875pt]{teaser.pdf}};
+\node[anchor=base west,text=ink,font=\fontsize{14}{14}\selectfont]at(48,61){Zimo Wen\hspace{14pt}\textcolor{vm}{\textbullet}\hspace{14pt}Yifei Shen};
 \end{tikzpicture}
 \end{document}

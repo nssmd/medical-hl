@@ -8,8 +8,8 @@ import xml.etree.ElementTree as ET
 path = Path(__file__).resolve().parent
 source = (path / "teaser.tex").read_text()
 poster = (path / "poster.tex").read_text()
-assert "{heart.png}" in source and "{teaser.pdf}" in poster
-for key in ("LLM", "offline", "inference", "neural network", "Freeze", "Fit on labeled data", "Revise", "Write code", "Evaluate"):
+assert source.count("{heart.png}") == 1 and "{teaser.pdf}" in poster
+for key in ("LLM", "offline", "inference", "neural network", "Freeze code", "Fit offline", "def", "predict", "state", "Revise", "Write code", "Evaluate"):
     assert key.lower() in source.lower(), key
 assert "Zimo Wen" in poster and "Yifei Shen" in poster
 method = (path / "algorithm.tex").read_text()

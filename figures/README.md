@@ -1,6 +1,6 @@
 # Figures and teaser
 
-The opening illustration follows the offline program search to a fitted classifier. A language model writes and revises the program offline using scores from an evaluator. Once the code is fixed, each new training set fits its own classifier. Prediction runs without a neural network. The [heart](heart.png) is a schematic illustration created using the built-in image_gen tool with [this prompt](illustration-prompt.txt). Metis Paper and Claude Opus 5.5 contributed the figure designs, followed by typesetting and checks against the released measurements.
+The editor shows the two entry points of the classifier, fit(x, y) and predict(q, state). The orange arrow carries evaluation feedback to the language model. A language model writes and revises the program offline using scores from an evaluator. Once the code is fixed, each new training set fits its own classifier. Prediction runs without a neural network. The [heart](heart.png) is a schematic illustration created using the built-in image_gen tool with [this prompt](illustration-prompt.txt). Metis Paper with Claude Opus 5.5 generated the initial TikZ designs and reviewed the typeset figure. The final layout separates fitting from inference.
 
 Use Python 3.10 or newer. Run these commands in the figures directory with TeX Live, Lato, newtx, TikZ, Inconsolata and Poppler installed. Use a separate output directory to preserve the source tree.
 
