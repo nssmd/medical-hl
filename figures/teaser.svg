@@ -1,42 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
-<rect width="1920" height="1080" fill="#ffffff"/>
-<image href="heart.png" x="700" y="299" width="1146" height="764" preserveAspectRatio="xMidYMid meet"/>
-<g font-family="Liberation Serif, Times New Roman, serif" fill="#08284b">
-<text x="96" y="168" font-size="98" letter-spacing="-1">Does Time Series Classification</text>
-<text x="96" y="268" font-size="98" font-style="italic" letter-spacing="-1">Need <tspan fill="#dc4428">Neural Networks?</tspan></text>
-</g>
-<line x1="98" y1="322" x2="178" y2="322" stroke="#dc4428" stroke-width="3"/>
-<g font-family="Lato, Helvetica, Arial, sans-serif" fill="#127a7a" font-size="31" letter-spacing="0.6">
-<text x="96" y="382">Heuristic Learning Algorithms for</text>
-<text x="96" y="424">Medical Time Series Classification</text>
-</g>
-<g font-family="Liberation Serif, Times New Roman, serif" fill="#08284b" font-size="45">
-<text x="96" y="540">Language models <tspan font-style="italic" fill="#127a7a">write</tspan></text>
-<text x="96" y="590">the code <tspan font-style="italic">offline.</tspan></text>
-<text x="96" y="676">The classifier <tspan font-style="italic" fill="#dc4428">runs</tspan></text>
-<text x="96" y="726">without a neural network.</text>
-</g>
-<line x1="98" y1="805" x2="596" y2="805" stroke="#08284b" stroke-width="1" opacity="0.45"/>
-<g font-family="Lato, sans-serif" fill="#08284b">
-  <text x="97" y="851" font-size="21" font-weight="700" letter-spacing="2.6">MEAN ACCURACY</text>
-  <text x="95" y="936" font-family="Liberation Serif, serif" font-size="72" letter-spacing="-1">82.28<tspan font-size="46">%</tspan></text>
-  <text x="357" y="936" font-family="Liberation Serif, serif" font-size="72" letter-spacing="-1" fill="#ca4025">96.475<tspan font-size="46">%</tspan></text>
-  <text x="98" y="979" font-size="23">18 public datasets</text>
-  <text x="98" y="1011" font-size="21" fill="#43617a">Original splits</text>
-  <text x="360" y="979" font-size="23">7-dataset ECG subset</text>
-  <text x="360" y="1011" font-size="21" fill="#43617a">30 splits per dataset</text>
-</g>
-<g font-family="Lato, sans-serif" fill="#08284b">
-  <line x1="1424" y1="98" x2="1824" y2="98" stroke="#08284b" stroke-width="2"/>
-  <g font-size="29" font-weight="700">
-    <text x="1424" y="153">Zimo Wen<tspan dy="-11" dx="3" fill="#127a7a" font-size="17">1,2</tspan></text>
-    <text x="1624" y="153">Yifei Shen<tspan dy="-11" dx="3" fill="#127a7a" font-size="17">1,2</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="title desc">
+  <title id="title">Does Time Series Classification Need Neural Networks?</title>
+  <desc id="desc">An ECG enters a program. The program combines waveform shape and the distribution of signal changes to predict a class, highlighted in red.</desc>
+  <rect width="1920" height="1080" fill="white"/>
+  <g fill="#08284B" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle" letter-spacing="-2">
+    <text x="960" y="159" font-size="102">Does Time Series Classification</text>
+    <text x="960" y="270" font-size="118" font-style="italic">Need <tspan fill="#DC4428">Neural Networks?</tspan></text>
   </g>
-  <g font-size="21.5" fill="#314e6b">
-    <text x="1423" y="204"><tspan dy="-6" font-size="15" fill="#127a7a" font-weight="700">1</tspan><tspan dy="6" dx="6">Zhongguancun Academy</tspan></text>
-    <text x="1423" y="239"><tspan dy="-6" font-size="15" fill="#127a7a" font-weight="700">2</tspan><tspan dy="6" dx="6">Zhongguancun Institute of</tspan></text>
-    <text x="1438" y="267">Artificial Intelligence</text>
-    <text x="1438" y="310" font-style="italic">Beijing, China</text>
+  <g transform="translate(83 360) scale(3.4)">
+    <image width="204" height="136" href="heart.png"/>
+    <g transform="translate(0 136) scale(1 -1)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <g stroke="#08284B" stroke-width=".95">
+        <path d="M208 61 H211 C229 61 225 97 246 97 M211 61 C229 61 225 25 246 25"/>
+        <path d="M342 97 C365 97 361 61 382 61 H392 M342 25 C365 25 361 61 382 61"/>
+        <path fill="#08284B" stroke="none" d="M395 61 l-5.4 2.4 1.25 -2.4 -1.25 -2.4Z"/>
+      </g>
+      <g stroke="#A0BED0" stroke-width=".8">
+        <path transform="translate(240 97)" d="M0 0 H9 C14 0 14 4 18 4 S22 0 27 0 H32 Q34 0 35 -4 L39 25 43 -8 46 0 H51 C57 0 57 6 64 6 S71 0 78 0 H96"/>
+        <path transform="translate(252 97)" d="M0 0 H9 C14 0 14 4 18 4 S22 0 27 0 H32 Q34 0 35 -4 L39 25 43 -8 46 0 H51 C57 0 57 6 64 6 S71 0 78 0 H96"/>
+        <path transform="translate(246 97)" stroke="#087676" stroke-width="1.45" d="M0 0 H9 C14 0 14 4 18 4 S22 0 27 0 H32 Q34 0 35 -4 L39 25 43 -8 46 0 H51 C57 0 57 6 64 6 S71 0 78 0 H96"/>
+      </g>
+      <g stroke="#087676">
+        <path stroke-width=".85" d="M246 25 H342"/>
+        <path stroke-width="3" stroke-linecap="butt" d="M252.75 25 v1 M257.6 25 v2 M262.45 25 v3 M267.3 25 v5 M272.15 25 v8 M277 25 v13 M281.85 25 v21 M286.7 25 v28 M291.55 25 v31 M296.4 25 v27 M301.25 25 v20 M306.1 25 v14 M310.95 25 v10 M315.8 25 v7 M320.65 25 v5 M325.5 25 v3.5 M330.35 25 v2 M335.2 25 v1"/>
+      </g>
+      <g transform="translate(407 61)" stroke="#A0BED0" stroke-width="1.3">
+        <path transform="translate(0 7)" d="M0 30 H15 C21 30 21 34 25 34 C31 34 30 20 37 20 C42 20 41 40 47 40 C53 40 51 30 60 30 H93"/>
+        <path stroke="#DC4428" stroke-width="2.1" d="M0 0 H10 C16 0 16 4 20 4 S23 0 29 0 H32 L34 -3 38 15 41 -7 44 0 H50 C55 0 56 5 62 5 S69 0 75 0 H93"/>
+        <path transform="translate(0 -1)" d="M0 -27 H14 C21 -27 24 -17 31 -17 C40 -17 39 -36 46 -36 C53 -36 54 -23 61 -23 C67 -23 67 -27 74 -27 H93"/>
+      </g>
+    </g>
+    <g text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="11" font-weight="700" fill="#08284B">
+      <text x="294" y="62">Waveform shape</text>
+      <text x="294" y="127">Signal changes</text>
+      <text x="453.5" y="127">Predicted class</text>
+    </g>
   </g>
-</g>
+  <text x="960" y="974" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-weight="600" font-size="36" fill="#08284B">Zimo Wen<tspan fill="#087676">   ·   </tspan>Yifei Shen</text>
 </svg>

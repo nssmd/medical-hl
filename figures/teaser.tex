@@ -1,40 +1,53 @@
 \documentclass[border=0pt]{standalone}
 \usepackage[T1]{fontenc}
-\usepackage{newtxtext}
+\usepackage[defaultsans]{lato}
 \usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \definecolor{ink}{HTML}{08284B}
-\definecolor{verm}{HTML}{DC4428}
-\definecolor{teal}{HTML}{087676}
-\newcommand{\lab}[1]{{\sffamily\bfseries\fontsize{9}{10}\selectfont#1}}
+\definecolor{sea}{HTML}{087676}
+\definecolor{redink}{HTML}{DC4428}
+\definecolor{mist}{HTML}{A0BED0}
+\newcommand\lab[2]{\node[ink,font=\sffamily\fontsize{11}{13}\selectfont\bfseries] at (#1){#2};}
+% Small time shifts distinguish the three schematic beats.
+\newcommand\ecg[2]{\draw[#1,shift={(#2,97)}]
+ (0,0)--(9,0)..controls(14,0)and(14,4)..(18,4)
+ ..controls(22,4)and(22,0)..(27,0)--(32,0)
+ ..controls(34,0)and(34,-1)..(35,-4)--(39,25)--(43,-8)--(46,0)
+ --(51,0)..controls(57,0)and(57,6)..(64,6)
+ ..controls(71,6)and(71,0)..(78,0)--(96,0);}
 \begin{document}
 \begin{tikzpicture}[x=1pt,y=1pt,inner sep=0pt,outer sep=0pt,
-  txt/.style={anchor=north west,align=left,text=ink,font=\fontsize{11}{13.5}\selectfont},
-  big/.style={anchor=north west,font=\sffamily\fontsize{26}{28}\selectfont}]
-\fill[white] (0,0) rectangle (516,139);
-% key visual: heart, ECG, code glyph (ECG at y=62.8pt)
-\node[anchor=south west] at (0,2.8) {\includegraphics[width=200pt]{heart.png}};
-\draw[teal,line width=0.8pt] (203,62.8) -- (210,62.8);
-% offline
-\node[anchor=north west,text=verm] at (214,132) {\lab{OFFLINE DESIGN}};
-\node[txt,align=left] at (214,120)
-  {Language models write and\\revise the algorithm.};
-\node[txt,align=left,font=\fontsize{9.5}{11.5}\selectfont,text=ink!80]
-  at (214,90) {The code fits on labeled signals.};
-% inference
-\node[anchor=west,text=teal] at (214,62.8) {\lab{INFERENCE}};
-\node[txt,align=left] at (214,52)
-  {The classifier combines signal\\features and kernel scores.};
-\node[txt,align=left,font=\itshape\fontsize{11}{13.5}\selectfont]
-  at (214,22) {No neural network is called.};
-% paired numbers
-\draw[ink!25,line width=0.4pt] (386,8) -- (386,131);
-\node[big,text=ink] at (394,132) {82.28\%};
-\node[txt,text width=122pt,font=\sffamily\fontsize{9}{11}\selectfont]
-  at (394,100) {mean accuracy on\\18 public datasets};
-\node[big,text=verm] at (394,73) {96.475\%};
-\node[txt,text width=122pt,font=\sffamily\fontsize{9}{11}\selectfont]
-  at (394,42) {mean accuracy on the\\7-dataset ECG subset};
-\node[anchor=south west,text=ink!70,font=\sffamily\fontsize{8.5}{10}\selectfont]
-  at (394,4) {30 splits per dataset};
+ line join=round,line cap=round,flow/.style={ink,line width=.95pt}]
+\useasboundingbox (0,0) rectangle (516,136);
+\node[anchor=south west] at (0,0){\includegraphics[width=204pt]{heart.png}};
+% Split and recombine the two views of the signal.
+\draw[flow] (208,61)--(211,61)..controls(229,61)and(225,97)..(246,97)
+ (211,61)..controls(229,61)and(225,25)..(246,25);
+\draw[flow] (342,97)..controls(365,97)and(361,61)..(382,61)
+ (342,25)..controls(365,25)and(361,61)..(382,61);
+\draw[flow,-{Stealth[length=5.3pt,width=4.8pt]}] (381,61)--(395,61);
+\ecg{mist,line width=.8pt}{240}
+\ecg{mist,line width=.8pt}{252}
+\ecg{sea,line width=1.45pt}{246}
+\lab{294,77}{Waveform shape}
+% Illustrative histogram of delayed changes.
+\draw[sea,line width=.85pt] (246,25)--(342,25);
+\foreach \h [count=\i] in {1,2,3,5,8,13,21,28,31,27,20,14,10,7,5,3.5,2,1}
+  \fill[sea] ({246.4+4.85*\i},25) rectangle ++(3,\h);
+\lab{294,12}{Signal changes}
+% Schematic output. The red trace shows which class was selected.
+\begin{scope}[shift={(407,61)}]
+\draw[yshift=7pt,mist,line width=1.3pt] (0,30)--(15,30)..controls(21,30)and(21,34)..(25,34)
+ ..controls(31,34)and(30,20)..(37,20)..controls(42,20)and(41,40)..(47,40)
+ ..controls(53,40)and(51,30)..(60,30)--(93,30);
+\draw[redink,line width=2.1pt] (0,0)--(10,0)..controls(16,0)and(16,4)..(20,4)
+ ..controls(24,4)and(23,0)..(29,0)--(32,0)--(34,-3)--(38,15)--(41,-7)--(44,0)
+ --(50,0)..controls(55,0)and(56,5)..(62,5)
+ ..controls(68,5)and(69,0)..(75,0)--(93,0);
+\draw[yshift=-1pt,mist,line width=1.3pt] (0,-27)--(14,-27)..controls(21,-27)and(24,-17)..(31,-17)
+ ..controls(40,-17)and(39,-36)..(46,-36)
+ ..controls(53,-36)and(54,-23)..(61,-23)..controls(67,-23)and(67,-27)..(74,-27)--(93,-27);
+\end{scope}
+\lab{453.5,12}{Predicted class}
 \end{tikzpicture}
 \end{document}

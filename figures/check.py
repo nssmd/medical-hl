@@ -1,24 +1,26 @@
-"""Check both editable teasers against the recorded scores."""
+"""Check the compact schematic and poster for matching, score-free labels."""
 
 from pathlib import Path
-from statistics import mean
-import csv
+import re
+import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parent
+labels = ["Waveform shape", "Signal changes", "Predicted class"]
 
+tex = (root / "teaser.tex").read_text()
+assert re.findall(r"\\lab\{[^}]+\}\{([^}]+)\}", tex) == labels
+assert tex.count(r"\includegraphics[width=204pt]{heart.png}") == 1
 
-def table(name):
-    with (root.parent / "results" / name).open(encoding="utf-8-sig") as f:
-        return list(csv.reader(f))
-
-
-a = next(row for row in table("All-18.csv") if row[0] == "HL")
-b = next(row for row in table("public-39.csv") if row[0] == "HL")
-for filename in ["teaser.tex", "teaser.svg"]:
-    content = (root / filename).read_text()
-    for value in [
-        f"{mean(map(float, a[1:])):.2f}",
-        f"{mean(map(float, b[1:8])) * 100:.3f}",
-    ]:
-        assert content.count(value) == 1
-        print(filename, value)
+svg = ET.parse(root / "teaser.svg")
+words = [
+    " ".join("".join(node.itertext()).split())
+    for node in svg.findall(".//{*}text")
+]
+assert words == [
+    "Does Time Series Classification",
+    "Need Neural Networks?",
+    *labels,
+    "Zimo Wen · Yifei Shen",
+]
+assert [node.get("href") for node in svg.findall(".//{*}image")] == ["heart.png"]
+print("Paper and poster share the same three labels and illustration.")
