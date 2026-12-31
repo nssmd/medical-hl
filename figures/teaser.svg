@@ -1,38 +1,71 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-labelledby="title desc">
   <title id="title">Does Time Series Classification Need Neural Networks?</title>
-  <desc id="desc">An ECG enters a program. The program combines waveform shape and the distribution of signal changes to predict a class, highlighted in red.</desc>
+  <desc id="desc">A language model writes and revises code from evaluation scores offline. The selected program fits a classifier that predicts from an ECG without a neural network.</desc>
   <rect width="1920" height="1080" fill="white"/>
   <g fill="#08284B" font-family="Liberation Serif, Times New Roman, serif" text-anchor="middle" letter-spacing="-2">
     <text x="960" y="159" font-size="102">Does Time Series Classification</text>
     <text x="960" y="270" font-size="118" font-style="italic">Need <tspan fill="#DC4428">Neural Networks?</tspan></text>
   </g>
   <g transform="translate(83 360) scale(3.4)">
-    <image width="204" height="136" href="heart.png"/>
-    <g transform="translate(0 136) scale(1 -1)" fill="none" stroke-linejoin="round" stroke-linecap="round">
-      <g stroke="#08284B" stroke-width=".95">
-        <path d="M208 61 H211 C229 61 225 97 246 97 M211 61 C229 61 225 25 246 25"/>
-        <path d="M342 97 C365 97 361 61 382 61 H392 M342 25 C365 25 361 61 382 61"/>
-        <path fill="#08284B" stroke="none" d="M395 61 l-5.4 2.4 1.25 -2.4 -1.25 -2.4Z"/>
-      </g>
-      <g stroke="#A0BED0" stroke-width=".8">
-        <path transform="translate(240 97)" d="M0 0 H9 C14 0 14 4 18 4 S22 0 27 0 H32 Q34 0 35 -4 L39 25 43 -8 46 0 H51 C57 0 57 6 64 6 S71 0 78 0 H96"/>
-        <path transform="translate(252 97)" d="M0 0 H9 C14 0 14 4 18 4 S22 0 27 0 H32 Q34 0 35 -4 L39 25 43 -8 46 0 H51 C57 0 57 6 64 6 S71 0 78 0 H96"/>
-        <path transform="translate(246 97)" stroke="#087676" stroke-width="1.45" d="M0 0 H9 C14 0 14 4 18 4 S22 0 27 0 H32 Q34 0 35 -4 L39 25 43 -8 46 0 H51 C57 0 57 6 64 6 S71 0 78 0 H96"/>
-      </g>
-      <g stroke="#087676">
-        <path stroke-width=".85" d="M246 25 H342"/>
-        <path stroke-width="3" stroke-linecap="butt" d="M252.75 25 v1 M257.6 25 v2 M262.45 25 v3 M267.3 25 v5 M272.15 25 v8 M277 25 v13 M281.85 25 v21 M286.7 25 v28 M291.55 25 v31 M296.4 25 v27 M301.25 25 v20 M306.1 25 v14 M310.95 25 v10 M315.8 25 v7 M320.65 25 v5 M325.5 25 v3.5 M330.35 25 v2 M335.2 25 v1"/>
-      </g>
-      <g transform="translate(407 61)" stroke="#A0BED0" stroke-width="1.3">
-        <path transform="translate(0 7)" d="M0 30 H15 C21 30 21 34 25 34 C31 34 30 20 37 20 C42 20 41 40 47 40 C53 40 51 30 60 30 H93"/>
+    <image href="heart.png" x="271" y="23" width="144" height="96"/>
+    <path d="M248 24 V120" stroke="#CDDAE3" stroke-width=".55"/>
+    <g transform="translate(0 140) scale(1 -1)" fill="none" stroke="#08284B" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke="#77B4B4" stroke-width="0.7" d="M10 58 L28 53 46 58"/>
+      <path stroke="#77B4B4" stroke-width="0.7" d="M10 58 L28 65 46 58"/>
+      <path stroke="#77B4B4" stroke-width="0.7" d="M10 58 L28 77 46 58"/>
+      <path stroke="#77B4B4" stroke-width="0.7" d="M10 58 L28 89 46 58"/>
+      <path stroke="#77B4B4" stroke-width="0.7" d="M10 71 L28 53 46 71"/>
+      <path stroke="#77B4B4" stroke-width="0.7" d="M10 71 L28 65 46 71"/>
+      <path stroke="#77B4B4" stroke-width="0.7" d="M10 71 L28 77 46 71"/>
+      <path stroke="#77B4B4" stroke-width="0.7" d="M10 71 L28 89 46 71"/>
+      <path stroke="#77B4B4" stroke-width="0.7" d="M10 84 L28 53 46 84"/>
+      <path stroke="#77B4B4" stroke-width="0.7" d="M10 84 L28 65 46 84"/>
+      <path stroke="#77B4B4" stroke-width="0.7" d="M10 84 L28 77 46 84"/>
+      <path stroke="#77B4B4" stroke-width="0.7" d="M10 84 L28 89 46 84"/>
+      <circle cx="10" cy="58" r="2.85" stroke="none" fill="#08284B"/>
+      <circle cx="46" cy="58" r="2.85" stroke="none" fill="#08284B"/>
+      <circle cx="10" cy="71" r="2.85" stroke="none" fill="#08284B"/>
+      <circle cx="46" cy="71" r="2.85" stroke="none" fill="#08284B"/>
+      <circle cx="10" cy="84" r="2.85" stroke="none" fill="#08284B"/>
+      <circle cx="46" cy="84" r="2.85" stroke="none" fill="#08284B"/>
+      <circle cx="28" cy="53" r="3.05" stroke="none" fill="#087676"/>
+      <circle cx="28" cy="65" r="3.05" stroke="none" fill="#087676"/>
+      <circle cx="28" cy="77" r="3.05" stroke="none" fill="#087676"/>
+      <circle cx="28" cy="89" r="3.05" stroke="none" fill="#087676"/>
+      <path stroke="#08284B" stroke-width="3.9" d="M108 80 L96 71 108 62 M126 80 L138 71 126 62"/>
+      <path stroke="#DC4428" stroke-width="3.9" d="M121 85 L113 57"/>
+      <rect x="190" y="53" width="30" height="34" rx="2" stroke-width="1.6"/>
+      <rect x="199" y="85" width="12" height="5" rx="1" fill="#08284B" stroke="none"/>
+      <path stroke="#087676" stroke-width="1.85" d="M194 61 l2.5 -2.5 4 5.3"/>
+      <path stroke="#08284B" stroke-width="1.45" d="M204 61 h12"/>
+      <path stroke="#087676" stroke-width="1.85" d="M194 69 l2.5 -2.5 4 5.3"/>
+      <path stroke="#08284B" stroke-width="1.45" d="M204 69 h12"/>
+      <path stroke="#087676" stroke-width="1.85" d="M194 77 l2.5 -2.5 4 5.3"/>
+      <path stroke="#08284B" stroke-width="1.45" d="M204 77 h12"/>
+      <path stroke="#08284B" stroke-width="0.95" d="M57 71 H81 M150 71 H177 M417 64.2 H429"/>
+      <path stroke="#087676" stroke-width="1.5" d="M205 30 C205 20 197 12 187 12 H138 M95 12 H46 C36 12 28 20 28 27"/>
+      <path stroke="#08284B" stroke-width="1.05" d="M205 30 C205 20 213 12 223 12 H266 M340 12 H391 C398 12 404 18 404 25 V45"/>
+      <circle cx="205" cy="30" r="1.85" stroke="none" fill="#08284B"/>
+      <path transform="translate(84 71) rotate(0)" fill="#08284B" stroke="none" d="M0 0 l-5.6 2.5 1.25 -2.5 -1.25 -2.5Z"/>
+      <path transform="translate(180 71) rotate(0)" fill="#08284B" stroke="none" d="M0 0 l-5.6 2.5 1.25 -2.5 -1.25 -2.5Z"/>
+      <path transform="translate(432 64.2) rotate(0)" fill="#08284B" stroke="none" d="M0 0 l-5.6 2.5 1.25 -2.5 -1.25 -2.5Z"/>
+      <path transform="translate(404 48) rotate(90)" fill="#08284B" stroke="none" d="M0 0 l-5.6 2.5 1.25 -2.5 -1.25 -2.5Z"/>
+      <path transform="translate(28 30) rotate(90)" fill="#087676" stroke="none" d="M0 0 l-5.6 2.5 1.25 -2.5 -1.25 -2.5Z"/>
+      <g transform="translate(438 64.2) scale(.75 .87)" stroke="#A0BED0" stroke-width="1.3">
+        <path transform="translate(0 4)" d="M0 30 H15 C21 30 21 34 25 34 C31 34 30 20 37 20 C42 20 41 40 47 40 C53 40 51 30 60 30 H93"/>
         <path stroke="#DC4428" stroke-width="2.1" d="M0 0 H10 C16 0 16 4 20 4 S23 0 29 0 H32 L34 -3 38 15 41 -7 44 0 H50 C55 0 56 5 62 5 S69 0 75 0 H93"/>
         <path transform="translate(0 -1)" d="M0 -27 H14 C21 -27 24 -17 31 -17 C40 -17 39 -36 46 -36 C53 -36 54 -23 61 -23 C67 -23 67 -27 74 -27 H93"/>
       </g>
     </g>
     <g text-anchor="middle" font-family="Lato, Arial, sans-serif" font-size="11" font-weight="700" fill="#08284B">
-      <text x="294" y="62">Waveform shape</text>
-      <text x="294" y="127">Signal changes</text>
-      <text x="453.5" y="127">Predicted class</text>
+      <text x="117" y="14.2" font-size="12.6"><tspan fill="#087676">Offline</tspan><tspan fill="#A0BED0">  |  </tspan>Heuristic learning</text>
+      <text x="387" y="14.2" font-size="12.6"><tspan fill="#087676">Inference</tspan><tspan fill="#A0BED0">  |  </tspan>No neural network</text>
+      <text x="28" y="104">LLM</text>
+      <text x="117" y="104">Write code</text>
+      <text x="205" y="104">Evaluate</text>
+      <text x="116.5" y="131.5" font-size="10.5" fill="#087676">Revise</text>
+      <text x="303" y="131.5" font-size="10.5">Fit classifier</text>
+      <text x="473" y="131.5">Class</text>
     </g>
   </g>
   <text x="960" y="974" text-anchor="middle" font-family="Lato, Arial, sans-serif" font-weight="600" font-size="36" fill="#08284B">Zimo Wen<tspan fill="#087676">   ·   </tspan>Yifei Shen</text>

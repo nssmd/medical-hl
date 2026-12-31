@@ -8,36 +8,52 @@
 \definecolor{redink}{HTML}{DC4428}
 \definecolor{mist}{HTML}{A0BED0}
 \newcommand\lab[2]{\node[ink,font=\sffamily\fontsize{11}{13}\selectfont\bfseries] at (#1){#2};}
-% Small time shifts distinguish the three schematic beats.
-\newcommand\ecg[2]{\draw[#1,shift={(#2,97)}]
- (0,0)--(9,0)..controls(14,0)and(14,4)..(18,4)
- ..controls(22,4)and(22,0)..(27,0)--(32,0)
- ..controls(34,0)and(34,-1)..(35,-4)--(39,25)--(43,-8)--(46,0)
- --(51,0)..controls(57,0)and(57,6)..(64,6)
- ..controls(71,6)and(71,0)..(78,0)--(96,0);}
 \begin{document}
 \begin{tikzpicture}[x=1pt,y=1pt,inner sep=0pt,outer sep=0pt,
  line join=round,line cap=round,flow/.style={ink,line width=.95pt}]
-\useasboundingbox (0,0) rectangle (516,136);
-\node[anchor=south west] at (0,0){\includegraphics[width=204pt]{heart.png}};
-% Split and recombine the two views of the signal.
-\draw[flow] (208,61)--(211,61)..controls(229,61)and(225,97)..(246,97)
- (211,61)..controls(229,61)and(225,25)..(246,25);
-\draw[flow] (342,97)..controls(365,97)and(361,61)..(382,61)
- (342,25)..controls(365,25)and(361,61)..(382,61);
-\draw[flow,-{Stealth[length=5.3pt,width=4.8pt]}] (381,61)--(395,61);
-\ecg{mist,line width=.8pt}{240}
-\ecg{mist,line width=.8pt}{252}
-\ecg{sea,line width=1.45pt}{246}
-\lab{294,77}{Waveform shape}
-% Illustrative histogram of delayed changes.
-\draw[sea,line width=.85pt] (246,25)--(342,25);
-\foreach \h [count=\i] in {1,2,3,5,8,13,21,28,31,27,20,14,10,7,5,3.5,2,1}
-  \fill[sea] ({246.4+4.85*\i},25) rectangle ++(3,\h);
-\lab{294,12}{Signal changes}
+\useasboundingbox (0,0) rectangle (516,140);
+\newcommand\head[3]{\node[ink,font=\sffamily\bfseries\fontsize{12.6}{14}\selectfont] at (#1,130) {\textcolor{sea}{#2}\hspace{5pt}\textcolor{mist}{\textbar}\hspace{5pt}#3};}
+\head{117}{Offline}{Heuristic learning}
+\head{387}{Inference}{No neural network}
+\draw[mist!55,line width=.55pt] (248,116)--(248,20);
+% Candidate generation, evaluation and feedback.
+\begin{scope}[line cap=round,line join=round]
+\fill[white](0,0)rectangle(234,100);
+\foreach \a in {58,71,84} {
+ \foreach \b in {53,65,77,89} {
+  \draw[sea!55,line width=.7pt] (10,\a)--(28,\b)--(46,\a);
+ }}
+\foreach \a in {58,71,84} {
+ \fill[ink] (10,\a) circle (2.85pt) (46,\a) circle (2.85pt);}
+\foreach \b in {53,65,77,89} \fill[sea] (28,\b) circle (3.05pt);
+\draw[ink,line width=3.9pt,line cap=rect] (108,80)--(96,71)--(108,62) (126,80)--(138,71)--(126,62);
+\draw[redink,line width=3.9pt,line cap=rect] (121,85)--(113,57);
+% evaluation checklist
+\draw[ink,line width=1.6pt,rounded corners=2pt](190,53)rectangle(220,87);
+\fill[ink,rounded corners=1pt](199,85)rectangle(211,90);
+\foreach\y in{77,69,61}{
+\draw[sea,line width=1.85pt](194,\y)--(196.5,\y-2.5)--(200.5,\y+2.8);
+\draw[ink,line width=1.45pt](204,\y)--(216,\y);}
+\draw[flow,-{Stealth[length=5.5pt,width=5pt]}] (57,71)--(84,71);
+\draw[flow,-{Stealth[length=5.5pt,width=5pt]}] (150,71)--(180,71);
+\draw[-{Stealth[length=5.5pt]},sea,line width=1.5pt](205,30)
+ to[out=-90,in=0](187,12)--(46,12)to[out=180,in=-90](28,30);
+\end{scope}
+
+\lab{28,40}{LLM}
+\lab{117,40}{Write code}
+\lab{205,40}{Evaluate}
+\node[sea,fill=white,inner xsep=6pt,font=\sffamily\bfseries\fontsize{10.5}{12}\selectfont] at (116.5,12){Revise};
+% ECG and the trained numerical program.
+\node[anchor=south west] at (271,21){\includegraphics[width=144pt]{heart.png}};
+\draw[flow,-{Stealth[length=5.1pt,width=4.6pt]}] (417,64.2)--(432,64.2);
+\draw[ink,line width=1.05pt,-{Stealth[length=5pt,width=4.5pt]}]
+ (205,30) ..controls (205,20) and (213,12).. (223,12)--(391,12)..controls (398,12) and (404,18)..(404,25)--(404,48);
+\fill[ink] (205,30) circle (1.85pt);
+\node[ink,fill=white,inner xsep=6pt,font=\sffamily\bfseries\fontsize{10.5}{12}\selectfont] at (303,12){Fit classifier};
 % Schematic output. The red trace shows which class was selected.
-\begin{scope}[shift={(407,61)}]
-\draw[yshift=7pt,mist,line width=1.3pt] (0,30)--(15,30)..controls(21,30)and(21,34)..(25,34)
+\begin{scope}[shift={(438,64.2)},xscale=.75,yscale=.87]
+\draw[yshift=4pt,mist,line width=1.3pt] (0,30)--(15,30)..controls(21,30)and(21,34)..(25,34)
  ..controls(31,34)and(30,20)..(37,20)..controls(42,20)and(41,40)..(47,40)
  ..controls(53,40)and(51,30)..(60,30)--(93,30);
 \draw[redink,line width=2.1pt] (0,0)--(10,0)..controls(16,0)and(16,4)..(20,4)
@@ -48,6 +64,6 @@
  ..controls(40,-17)and(39,-36)..(46,-36)
  ..controls(53,-36)and(54,-23)..(61,-23)..controls(67,-23)and(67,-27)..(74,-27)--(93,-27);
 \end{scope}
-\lab{453.5,12}{Predicted class}
+\lab{473,12}{Class}
 \end{tikzpicture}
 \end{document}

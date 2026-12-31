@@ -1,15 +1,17 @@
-"""Check the compact schematic and poster for matching, score-free labels."""
+"""Check the paper and poster depict the same offline loop and inference path."""
 
 from pathlib import Path
-import re
 import xml.etree.ElementTree as ET
 
 root = Path(__file__).resolve().parent
-labels = ["Waveform shape", "Signal changes", "Predicted class"]
-
+labels = [
+    "Offline", "Heuristic learning", "Inference", "No neural network",
+    "LLM", "Write code", "Evaluate", "Revise", "Fit classifier", "Class",
+]
 tex = (root / "teaser.tex").read_text()
-assert re.findall(r"\\lab\{[^}]+\}\{([^}]+)\}", tex) == labels
-assert tex.count(r"\includegraphics[width=204pt]{heart.png}") == 1
+for label in labels:
+    assert tex.count("{" + label + "}") == 1, label
+assert tex.count("{heart.png}") == 1
 
 svg = ET.parse(root / "teaser.svg")
 words = [
@@ -17,10 +19,9 @@ words = [
     for node in svg.findall(".//{*}text")
 ]
 assert words == [
-    "Does Time Series Classification",
-    "Need Neural Networks?",
-    *labels,
-    "Zimo Wen · Yifei Shen",
+    "Does Time Series Classification", "Need Neural Networks?",
+    "Offline | Heuristic learning", "Inference | No neural network",
+    *labels[4:], "Zimo Wen · Yifei Shen",
 ]
 assert [node.get("href") for node in svg.findall(".//{*}image")] == ["heart.png"]
-print("Paper and poster share the same three labels and illustration.")
+print("Both illustrations show offline revision, classifier fitting and inference.")
