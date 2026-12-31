@@ -16,6 +16,9 @@
 \definecolor{fn}{HTML}{56B4E9}
 \definecolor{tx}{HTML}{ECE6D8}
 \definecolor{mute}{HTML}{5E6672}
+\definecolor{gold}{HTML}{F0A22E}
+\definecolor{penor}{HTML}{E2600F}
+\definecolor{hl}{HTML}{1D3A5C}
 \begin{document}
 \begin{tikzpicture}[x=1pt,y=1pt,inner sep=0pt,outer sep=0pt,line join=round,line cap=round,
  font=\fontsize{10}{11}\selectfont\bfseries,
@@ -43,6 +46,12 @@
 \fill[band,rounded corners=5pt] (134,98) rectangle (302,111);
 \fill[band] (134,98) rectangle (302,103);
 \foreach \ix in {144,151,158}\fill[white!45!band] (\ix,104.5) circle (1.65);
+% Editor gutter and syntax highlights behind the two function lines.
+\draw[bar!45!ink,line width=.5pt] (140,36)--(140,94);
+\fill[hl] (140,79.2) rectangle (302,90.4);
+\fill[hl] (140,52.2) rectangle (302,63.4);
+\fill[kw] (138.6,79.2) rectangle (141,90.4);
+\fill[kw] (138.6,52.2) rectangle (141,63.4);
 \begin{scope}[line width=2pt,bar]
 \draw (153,75)--(176,75) (182,75)--(217,75) (153,69)--(192,69);
 \draw (153,48)--(168,48) (174,48)--(220,48) (153,42)--(196,42);
@@ -52,17 +61,17 @@
 \node[anchor=base west] at (144,55) {\textcolor{nib}{def} \textcolor{fn}{predict}(q, state):};
 \end{scope}
 % pen
-\begin{scope}[shift={(255,59)},rotate=-37,scale=.82]
- \fill[black,opacity=.25] (3,6) -- (13,48) -- (-5,50) -- cycle;
- \fill[nib,draw=nib!60!black,line width=.6pt] (0,0) .. controls (3,9) and (9,18) .. (10,30) -- (10,44) -- (-10,44) -- (-10,30) .. controls (-9,18) and (-3,9) .. (0,0);
- \fill[white,opacity=.35] (-2,8) .. controls (-6,16) and (-8,24) .. (-8,34) -- (-4,34) .. controls (-4,24) and (-2,16) .. (-2,8);
- \draw[nib!35!black,line width=.7pt] (0,.5)--(0,24);
- \fill[nib!35!black] (0,27) circle (2.4);
- \fill[warm!60!black] (-11,44) rectangle (11,52);
- \fill[warm,rounded corners=6pt] (-12,52) rectangle (12,82);
- \fill[white,opacity=.25] (-8,54) rectangle (-5,80);
+\begin{scope}[shift={(262,58)},rotate=-38,scale=.9]
+ \fill[black,opacity=.22] (3,6) -- (14,48) -- (-4,50) -- cycle;
+ \shade[left color=nib,right color=gold!85!penor,draw=gold!50!black,line width=.6pt] (0,0) .. controls (3,9) and (9,18) .. (10,30) -- (10,44) -- (-10,44) -- (-10,30) .. controls (-9,18) and (-3,9) .. (0,0);
+ \fill[white,opacity=.4] (-2,8) .. controls (-6,16) and (-8,24) .. (-8,34) -- (-4,34) .. controls (-4,24) and (-2,16) .. (-2,8);
+ \draw[gold!30!black,line width=.7pt] (0,.5)--(0,24);
+ \fill[gold!30!black] (0,27) circle (2.4);
+ \fill[penor!55!black] (-11,44) rectangle (11,52);
+ \fill[penor,rounded corners=6pt] (-12,52) rectangle (12,82);
+ \fill[white,opacity=.28] (-8,54) rectangle (-5,80);
 \end{scope}
-\draw[nib,line width=1pt,line cap=round] (249,58)--(254,58.5);
+\draw[penor,line width=1.2pt,line cap=round] (252.5,57.6)--(260,58);
 % The fitted program alone crosses to the ECG.
 \node[anchor=south west] at (325,34) {\includegraphics[width=121pt]{heart.png}};
 \draw[flow,ink,line width=1.35pt] (260,32) -- (260,24) arc (180:270:12) -- (284,12);
