@@ -1,15 +1,19 @@
-# Editable figure sources
+# Figures and teaser
 
-The teal arrow returns evaluation feedback to the language model during offline heuristic learning. The navy arrow follows the selected program through fitting to inference. The fitted classifier scores new signals without a neural network. The red trace on the right represents the selected class.
+The opening illustration follows the offline program search to a fitted classifier. A language model writes and revises the program offline using scores from an evaluator. Once the code is fixed, each new training set fits its own classifier. Prediction runs without a neural network. The [heart](heart.png) is a schematic illustration created using the built-in image_gen tool with [this prompt](illustration-prompt.txt). Metis Paper and Claude Opus 5.5 contributed the figure designs, followed by typesetting and checks against the released measurements.
 
-Metis Paper with Claude Opus 5.5 helped draw the code revision loop. The [heart](heart.png) is an original schematic illustration generated with the built-in image_gen tool using [this prompt](illustration-prompt.txt).
-
-Run pdfLaTeX on teaser.tex for the paper figure and algorithm.tex for the technical diagram. Figure 1 uses TikZ and Lato. Run `python check.py` in this directory to check the labels and asset references.
-
-The poster SVG references heart.png in this directory. Install Lato and Liberation Serif, then run the commands below to export a 3840 by 2160 poster, a print PDF and a self-contained SVG.
+Use Python 3.10 or newer. Run these commands in the figures directory with TeX Live, Lato, newtx, TikZ, Inconsolata and Poppler installed. Use a separate output directory to preserve the source tree.
 
 ~~~bash
-npm install --prefix . --no-save playwright
-npx playwright install chromium
-node render.mjs
+mkdir -p output
+cd output
+python3 ../render.py
+pdflatex -no-shell-escape ../algorithm.tex
+pdflatex -no-shell-escape ../cases.tex
+python3 ../check.py
 ~~~
+
+- The opening diagram is in teaser.tex. The title slide in poster.tex embeds the diagram as a PDF. The renderer creates Figure-1.pdf and Figure-1.png for the paper and teaser.pdf and teaser.png for the slide.
+- The self-contained slide is teaser-embedded.svg. The lighter teaser.svg references heart.png.
+- The technical diagram is in algorithm.tex. The vote compares 12 singles and 66 pairs, each mixed at three weights, for 210 rules. Its weights and timing totals come from Weights.csv and audit.csv in the results directory.
+- The five-task comparison is in cases.tex. Its accuracy changes use the unrounded values in single-check.csv. The control picks one program per task by training cross-validation. Run check.py to verify each row against the released data.

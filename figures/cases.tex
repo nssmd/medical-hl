@@ -1,0 +1,48 @@
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[default]{lato}
+\usepackage{tikz,zi4}
+\definecolor{ink}{HTML}{08284B}
+\definecolor{win}{HTML}{087676}
+\definecolor{loss}{HTML}{DC4428}
+\definecolor{rl}{HTML}{C8CDD3}
+\newcommand\axisX{408}% exact zero (pt)
+\newcommand\units{12}% pt per pp
+% #1 row, #2 archive, #3 program, #4 single %, #5 vote %, #6 vote-single (pp, full precision)
+\newcommand\CaseRow[6]{%
+\pgfmathsetmacro\y{109-16*#1}%
+\node[anchor=west] at (0,\y) {#2};
+\node[anchor=west] at (100,\y) {\ttfamily\small #3};
+\node[anchor=east] at (230,\y) {\pgfmathprintnumber{#5}};
+\node[anchor=east] at (285,\y) {\pgfmathprintnumber{#4}};
+\pgfmathsetmacro\a{abs(#6)}%
+\pgfmathsetmacro\w{\units*(#6)}%
+\ifdim\w pt<0pt\def\c{loss}\def\s{\textminus}\else\def\c{win}\def\s{+}\fi
+\node[anchor=east,text=\c] at (350,\y) {\bfseries\s\pgfmathprintnumber{\a}};
+\fill[\c] (\axisX,\y-4.5) rectangle ++(\w,9);}
+\begin{document}
+\fontsize{10}{12}\selectfont
+\begin{tikzpicture}[x=1pt,y=1pt,every node/.style={inner sep=0pt,text=ink}]
+\pgfkeys{/pgf/number format/.cd,fixed,fixed zerofill,precision=2,assume math mode=false}
+\useasboundingbox (0,0) rectangle (516,128);
+\begin{scope}[font=\bfseries]
+\node[anchor=west] at (0,118) {Task};
+\node[anchor=west] at (100,118) {CV selection};
+\node[anchor=east] at (230,118) {Vote (\%)};
+\node[anchor=east] at (285,118) {Single (\%)};
+\node[anchor=east] at (350,118) {Change};
+\node at (444,118) {Vote \textminus\ single (pp)};
+\end{scope}
+\draw[rl,line width=.4pt] (0,107)--(516,107);
+\draw[rl,line width=.4pt] (\axisX-2*\units,19)--(\axisX+8*\units,19);
+\foreach \t/\l in {-2/\textminus2,0/0,2/+2,4/+4,6/+6,8/+8}{
+ \draw[rl,line width=.4pt] (\axisX+\units*\t,19)--(\axisX+\units*\t,16);
+ \node[anchor=north] at (\axisX+\units*\t,13) {\l};}
+\CaseRow{1}{Heartbeat}{phase}{74.14634146}{78.53658537}{4.39024390}
+\CaseRow{2}{FingerMovements}{binary\_opus}{64.00000000}{63.00000000}{-1.00000000}
+\CaseRow{3}{SelfRegulationSCP1}{binary\_opus2}{86.34812287}{94.19795222}{7.84982935}
+\CaseRow{4}{SelfRegulationSCP2}{multiscale}{50.55555556}{51.11111111}{0.55555556}
+\CaseRow{5}{MotorImagery}{multi\_astra}{50.00000000}{48.00000000}{-2.00000000}
+\draw[ink,line width=.6pt] (\axisX,20)--(\axisX,104);
+\end{tikzpicture}
+\end{document}
